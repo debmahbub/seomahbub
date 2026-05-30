@@ -79,7 +79,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="your@email.com"
+                    placeholder="mahbubbau57@email.com"
                   />
                 </div>
               </div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="+880 1XXX-XXXXXX"
+                    placeholder="+880 1843-680972"
                   />
                 </div>
                 <div>
@@ -175,9 +175,9 @@ export default function ContactPage() {
                   placeholder="Tell me about your project..."
                 />
               </div>
-              <Button type="submit" size="lg" className="w-full">
+              <button type="submit" className="w-full px-6 py-3 bg-gradient-to-r from-primary-600 to-emerald-500 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all">
                 Send Message
-              </Button>
+              </button>
             </form>
           </Card>
 
