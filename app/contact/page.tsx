@@ -79,7 +79,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="mahbubbau57@email.com"
+                    placeholder="Your Email"
                   />
                 </div>
               </div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="+880 1843-680972"
+                    placeholder="+880 1XXX-XXXXXX"
                   />
                 </div>
                 <div>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Email</h3>
-                    <p className="text-gray-600 dark:text-gray-400">mahbub@rankflowdigital.com</p>
+                    <p className="text-gray-600 dark:text-gray-400">mahbubbau57@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -203,7 +203,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Phone</h3>
-                    <p className="text-gray-600 dark:text-gray-400">+880 1XXX-XXXXXX</p>
+                    <p className="text-gray-600 dark:text-gray-400">+880 1843-680972</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
