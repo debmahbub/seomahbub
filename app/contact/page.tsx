@@ -6,10 +6,90 @@ import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import Section from '@/components/ui/Section'
 
+const countryCodes = [
+  { code: '+880', name: 'Bangladesh', flag: '🇧🇩' },
+  { code: '+1', name: 'USA/Canada', flag: '🇺🇸' },
+  { code: '+44', name: 'UK', flag: '🇬🇧' },
+  { code: '+91', name: 'India', flag: '🇮🇳' },
+  { code: '+86', name: 'China', flag: '🇨🇳' },
+  { code: '+81', name: 'Japan', flag: '🇯🇵' },
+  { code: '+82', name: 'South Korea', flag: '🇰🇷' },
+  { code: '+61', name: 'Australia', flag: '🇦🇺' },
+  { code: '+49', name: 'Germany', flag: '🇩🇪' },
+  { code: '+33', name: 'France', flag: '🇫🇷' },
+  { code: '+39', name: 'Italy', flag: '🇮🇹' },
+  { code: '+34', name: 'Spain', flag: '🇪🇸' },
+  { code: '+31', name: 'Netherlands', flag: '🇳🇱' },
+  { code: '+46', name: 'Sweden', flag: '🇸🇪' },
+  { code: '+47', name: 'Norway', flag: '🇳🇴' },
+  { code: '+45', name: 'Denmark', flag: '🇩🇰' },
+  { code: '+358', name: 'Finland', flag: '🇫🇮' },
+  { code: '+41', name: 'Switzerland', flag: '🇨🇭' },
+  { code: '+43', name: 'Austria', flag: '🇦🇹' },
+  { code: '+32', name: 'Belgium', flag: '🇧🇪' },
+  { code: '+351', name: 'Portugal', flag: '🇵🇹' },
+  { code: '+352', name: 'Luxembourg', flag: '🇱🇺' },
+  { code: '+353', name: 'Ireland', flag: '🇮🇪' },
+  { code: '+354', name: 'Iceland', flag: '🇮🇸' },
+  { code: '+370', name: 'Lithuania', flag: '🇱🇹' },
+  { code: '+371', name: 'Latvia', flag: '🇱🇻' },
+  { code: '+372', name: 'Estonia', flag: '🇪🇪' },
+  { code: '+380', name: 'Ukraine', flag: '🇺🇦' },
+  { code: '+7', name: 'Russia', flag: '🇷🇺' },
+  { code: '+90', name: 'Turkey', flag: '🇹🇷' },
+  { code: '+971', name: 'UAE', flag: '🇦🇪' },
+  { code: '+966', name: 'Saudi Arabia', flag: '🇸🇦' },
+  { code: '+968', name: 'Oman', flag: '🇴🇲' },
+  { code: '+974', name: 'Qatar', flag: '🇶🇦' },
+  { code: '+973', name: 'Bahrain', flag: '🇧🇭' },
+  { code: '+965', name: 'Kuwait', flag: '🇰🇼' },
+  { code: '+20', name: 'Egypt', flag: '🇪🇬' },
+  { code: '+27', name: 'South Africa', flag: '🇿🇦' },
+  { code: '+234', name: 'Nigeria', flag: '🇳🇬' },
+  { code: '+254', name: 'Kenya', flag: '🇰🇪' },
+  { code: '+255', name: 'Tanzania', flag: '🇹🇿' },
+  { code: '+256', name: 'Uganda', flag: '🇺🇬' },
+  { code: '+62', name: 'Indonesia', flag: '🇮🇩' },
+  { code: '+63', name: 'Philippines', flag: '🇵🇭' },
+  { code: '+60', name: 'Malaysia', flag: '🇲🇾' },
+  { code: '+65', name: 'Singapore', flag: '🇸🇬' },
+  { code: '+66', name: 'Thailand', flag: '🇹🇭' },
+  { code: '+84', name: 'Vietnam', flag: '🇻🇳' },
+  { code: '+855', name: 'Cambodia', flag: '🇰🇭' },
+  { code: '+95', name: 'Myanmar', flag: '🇲🇲' },
+  { code: '+92', name: 'Pakistan', flag: '🇵🇰' },
+  { code: '+93', name: 'Afghanistan', flag: '🇦🇫' },
+  { code: '+94', name: 'Sri Lanka', flag: '🇱🇰' },
+  { code: '+977', name: 'Nepal', flag: '🇳🇵' },
+  { code: '+976', name: 'Mongolia', flag: '🇲🇳' },
+  { code: '+975', name: 'Bhutan', flag: '🇧🇹' },
+  { code: '+679', name: 'Fiji', flag: '🇫🇯' },
+  { code: '+64', name: 'New Zealand', flag: '🇳🇿' },
+  { code: '+55', name: 'Brazil', flag: '🇧🇷' },
+  { code: '+54', name: 'Argentina', flag: '🇦🇷' },
+  { code: '+52', name: 'Mexico', flag: '🇲🇽' },
+  { code: '+56', name: 'Chile', flag: '🇨🇱' },
+  { code: '+57', name: 'Colombia', flag: '🇨🇴' },
+  { code: '+51', name: 'Peru', flag: '🇵🇪' },
+  { code: '+58', name: 'Venezuela', flag: '🇻🇪' },
+  { code: '+593', name: 'Ecuador', flag: '🇪🇨' },
+  { code: '+506', name: 'Costa Rica', flag: '🇨🇷' },
+  { code: '+503', name: 'El Salvador', flag: '🇸🇻' },
+  { code: '+502', name: 'Guatemala', flag: '🇬🇹' },
+  { code: '+504', name: 'Honduras', flag: '🇭🇳' },
+  { code: '+505', name: 'Nicaragua', flag: '🇳🇮' },
+  { code: '+507', name: 'Panama', flag: '🇵🇦' },
+  { code: '+53', name: 'Cuba', flag: '🇨🇺' },
+  { code: '+1', name: 'Jamaica', flag: '🇯🇲' },
+  { code: '+1', name: 'Dominican Republic', flag: '🇩🇴' },
+  { code: '+1', name: 'Puerto Rico', flag: '🇵🇷' },
+]
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    countryCode: '+880',
     phone: '',
     website: '',
     service: '',
@@ -88,15 +168,30 @@ export default function ContactPage() {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Phone Number *
                   </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="+880 1XXX-XXXXXX"
-                  />
+                  <div className="flex gap-2">
+                    <select
+                      name="countryCode"
+                      required
+                      value={formData.countryCode}
+                      onChange={handleChange}
+                      className="px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent min-w-[140px]"
+                    >
+                      {countryCodes.map((country) => (
+                        <option key={country.code} value={country.code}>
+                          {country.flag} {country.code}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      placeholder="1XXX-XXXXXX"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
